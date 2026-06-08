@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tamahnachtion 🏎️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffffff,#eef4ff);
+height:100vh;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{display:flex;}
+
+.card{
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+max-width:650px;
+}
+
+h1{
+color:#d62828;
+margin-bottom:20px;
+}
+
+p{
+color:#444;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+button{
+background:#d62828;
+color:white;
+border:none;
+padding:14px 30px;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+margin:8px;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+input[type="date"]{
+padding:12px;
+border-radius:12px;
+border:1px solid #ddd;
+margin:20px 0;
+font-size:16px;
+}
+
+.f1{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:fall linear infinite;
+opacity:.85;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+.signature{
+margin-top:20px;
+color:#d62828;
+font-weight:bold;
+font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<div id="items"></div>
+
+<div class="screen active" id="s1">
+<div class="card">
+<h1>🏎️ For Tamahnachtion 🏎️</h1>
+<p>
+Every race has a starting grid...<br><br>
+But today, this little invitation is just for you. 🏁✨
+</p>
+<div class="signature">— hmadino</div>
+<br>
+<button onclick="next('s2')">Open My Invitation ✨</button>
+</div>
+</div>
+
+<div class="screen" id="s2">
+<div class="card">
+<h1>Hello Tamahnachtion 🤍</h1>
+<p>
+Would you like to spend a wonderful day together?
+</p>
+<button onclick="next('s3')">Yes 🏎️</button>
+</div>
+</div>
+
+<div class="screen" id="s3">
+<div class="card">
+<h1>Choose a Day ✨</h1>
+<input type="date" id="date">
+<br>
+<button onclick="next('s4')">Continue</button>
+</div>
+</div>
+
+<div class="screen" id="s4">
+<div class="card">
+<h1>What Sounds Fun?</h1>
+
+<button onclick="finish('Coffee Date ☕')">Coffee Date ☕</button>
+
+<button onclick="finish('Relaxing Time by the Sea 🌊')">Relaxing Time by the Sea 🌊</button>
+
+<button onclick="finish('Watching the Sunset Together 🌅')">Watching the Sunset Together 🌅</button>
+
+<button onclick="finish('Lunch or Dinner Together 🍽️')">Lunch or Dinner Together 🍽️</button>
+
+</div>
+</div>
+
+<div class="screen" id="s5">
+<div class="card">
+<h1>Thank You, Tamahnachtion ✨</h1>
+<p id="finalText"></p>
+
+<div class="signature">
+With affection,<br>
+hmadino 🤍
+</div>
+</div>
+</div>
+
+<script>
+function next(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function finish(activity){
+let date=document.getElementById("date").value;
+
+if(!date){
+date="a special day";
+}
+
+document.getElementById("finalText").innerHTML =
+`I'm looking forward to spending time together on <b>${date}</b>.<br><br>
+Chosen plan:<br><b>${activity}</b><br><br>
+Thank you for accepting this little invitation. 🏎️🏁✨`;
+
+next('s5');
+}
+
+function createItem(){
+const item=document.createElement('div');
+item.className='f1';
+
+const icons=['🏎️','🏁','⭐'];
+item.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+item.style.left=Math.random()*100+'vw';
+item.style.animationDuration=(5+Math.random()*8)+'s';
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},13000);
+}
+
+setInterval(createItem,400);
+</script>
+
+</body>
+</html>
